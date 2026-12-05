@@ -1,4 +1,5 @@
 """E2E: pdf/pages, scanner/annotate, scanner/sign-image, ai/generate with template."""
+""" Project backend Test """
 import requests, base64
 
 BASE = "https://nda-hub-1.preview.emergentagent.com/api"
@@ -50,3 +51,5 @@ r = requests.post(f"{BASE}/ai/generate", headers=H, json={
 j = r.json()
 has_date = "Dated" in j.get("content", "") or "Dated" in j.get("cover_page", "")
 print("generate:", r.status_code, "| title:", j.get("title", "")[:50], "| Dated line:", has_date, "| len:", len(j.get("content", "")))
+
+# Batch 3 backend tests these complete
